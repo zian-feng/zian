@@ -94,6 +94,9 @@ export default function Home() {
               <center>
                 <br/>
                 <h1>vv</h1>
+                <Link href="https://github.com/zian-feng/vv" className="transition-colors hover:text-zinc-500">
+                  vv
+                </Link>
                 <h1>ark</h1>
                 <h1>mks</h1>
               </center>
