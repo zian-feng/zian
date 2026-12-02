@@ -63,9 +63,13 @@ export default async function WritingPostPage({params,}: writingPostPageProps){
                 )}
 
                 <div 
-                    className="mt-10 space-y-6 leading-8 [&_code]:font-mono [&_pre] 
-                    overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-zinc-100 [&_pre]:p-4 
-                    [&_pre]:text-sm dark:[&_pre]:bg-zinc-900"
+                    className="mt-10 space-y-6 leading-8 [&_code]:font-mono
+                    [&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:bg-zinc-100
+                    [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5
+                    [&_:not(pre)>code]:text-[0.9em] dark:[&_:not(pre)>code]:bg-zinc-800
+                    [&_.katex-display]:my-6 [&_pre]:overflow-x-auto [&_pre]:rounded-md
+                    [&_pre]:bg-zinc-100 [&_pre]:p-4 [&_pre]:text-sm
+                    [&_pre_code.hljs]:!bg-transparent [&_pre_code.hljs]:!p-0 dark:[&_pre]:bg-zinc-900"
                     dangerouslySetInnerHTML={{ __html: post.contentHtml }}
                 />
             </article>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import {Source_Serif_4, JetBrains_Mono, Newsreader} from "next/font/google"
 import "katex/dist/katex.min.css"
+import "highlight.js/styles/github-dark.css"
 import "./globals.css";
 
 const sourceSerif = Source_Serif_4({

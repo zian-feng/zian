@@ -6,6 +6,7 @@ import {remark} from 'remark'
 import remarkMath from "remark-math";
 import remarkRehype from "remark-rehype";
 import rehypeKatex from "rehype-katex";
+import rehypeHighlight from "rehype-highlight";
 import rehypeStringify from "rehype-stringify";
 
 
@@ -53,6 +54,7 @@ export async function getWritingPostsBySlug(
         .use(remarkMath)
         .use(remarkRehype)
         .use(rehypeKatex)
+        .use(rehypeHighlight)
         .use(rehypeStringify)
         .process(content);
     const contentHtml = processedContent.toString();
