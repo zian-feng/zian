@@ -25,9 +25,9 @@ export default function WritingPage(){
         });
     
     return(
-        <main className="min-h-screen w-full bg-white text-foreground dark:bg-[#0A0A0A]">
+        <main className="min-h-screen w-full bg-background text-foreground">
             
-            <section className="relative mx-auto w-full max-w-3xl bg-white px-16 py-20 dark:bg-[#0A0A0A]">
+            <section className="relative mx-auto w-full max-w-3xl bg-background px-6 py-20 md:px-16">
                 <Link
                     href="/"
                     className="mb-10 inline-flex items-center gap-1 text-sm italic text-zinc-500 transition-colors hover:text-foreground lg:absolute lg:right-[calc(100%+3rem)] lg:top-20 lg:mb-0"

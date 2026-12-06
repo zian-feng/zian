@@ -16,8 +16,8 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-white font-sans dark:bg-[#0A0A0A]">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-start justify-between py-32 px-16 bg-white dark:bg-[#0A0A0A]">
+    <div className="flex flex-col flex-1 items-center justify-center bg-background font-sans">
+      <main className="flex flex-1 w-full max-w-3xl flex-col items-start justify-between px-6 py-32 md:px-16 bg-background">
 
         {/* // wrap this in a div and then maybe add other sections to the right of it */}
         <Image
@@ -39,7 +39,7 @@ export default function Home() {
         />
 
         <div className="flex flex-col items-start gap-6 text-left">
-          <h1 className="max-w-xs text-2xl font-semibold leading-10 tracking-tight text-black dark:text-[#E5E5E5]">
+          <h1 className="max-w-xs text-2xl font-semibold leading-10 tracking-tight text-foreground">
             Dao Feng
           </h1>
 
@@ -87,17 +87,18 @@ export default function Home() {
         [-webkit-mask-image:linear-gradient(to_right,transparent,black_2rem,black_calc(100%_-_2rem),transparent)]
         [mask-image:linear-gradient(to_right,transparent,black_2rem,black_calc(100%_-_2rem),transparent)]
         ">
-        <div className="grid min-w-[720px] grid-cols-3"> 
+        <div className="grid min-w-[576px] grid-cols-3 md:min-w-[720px]">
           <div className= "">
             <center>[ building ]</center>
 
               <center>
                 <br/>
-                <h1>vv</h1>
-                <Link href="https://github.com/zian-feng/vv" className="transition-colors hover:text-zinc-500">
+                <Link href="https://github.com/zian-feng/vv" className="block transition-colors hover:text-zinc-500">
                   vv
                 </Link>
-                <h1>ark</h1>
+                <Link href="https://github.com/zian-feng/ark" className="block transition-colors hover:text-zinc-500">
+                  ark
+                </Link>
                 <h1>mks</h1>
               </center>
           </div>
@@ -148,7 +149,7 @@ export default function Home() {
 
       </main>
 
-      <footer className="w-full max-w-3xl px-16 pb-8">
+      <footer className="w-full max-w-3xl px-6 pb-8 md:px-16">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <p className="opacity-50">© 2026 Dao Feng</p>
 

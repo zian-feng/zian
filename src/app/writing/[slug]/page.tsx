@@ -39,8 +39,8 @@ export default async function WritingPostPage({params,}: writingPostPageProps){
     }
 
     return(
-        <main className="min-h-screen w-full bg-white text-foreground dark:bg-[#0A0A0A]">
-            <article className="relative mx-auto w-full max-w-3xl bg-white px-16 pt-16 pb-20 dark:bg-[#0A0A0A]">
+        <main className="min-h-screen w-full bg-background text-foreground">
+            <article className="relative mx-auto w-full max-w-3xl bg-background px-6 pt-16 pb-20 md:px-16">
                 <Link
                     href="/writing"
                     className="mb-4 inline-flex items-center gap-1 text-sm italic text-zinc-500 transition-colors hover:text-foreground lg:absolute lg:right-[calc(100%+3rem)] lg:top-20 lg:mb-0"
@@ -68,7 +68,7 @@ export default async function WritingPostPage({params,}: writingPostPageProps){
                     [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5
                     [&_:not(pre)>code]:text-[0.9em] dark:[&_:not(pre)>code]:bg-zinc-800
                     [&_.katex-display]:my-6 [&_pre]:overflow-x-auto [&_pre]:rounded-md
-                    [&_pre]:bg-zinc-100 [&_pre]:p-4 [&_pre]:text-sm
+                    [&_pre]:bg-zinc-100 [&_pre:has(>code.hljs)]:bg-zinc-900 [&_pre]:p-4 [&_pre]:text-sm
                     [&_pre_code.hljs]:!bg-transparent [&_pre_code.hljs]:!p-0 dark:[&_pre]:bg-zinc-900"
                     dangerouslySetInnerHTML={{ __html: post.contentHtml }}
                 />

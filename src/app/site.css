@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
+@custom-variant dark {
+  @media not all and (prefers-color-scheme: light) {
+    @slot;
+  }
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #111111;
+  color-scheme: dark;
+  --background: #0A0A0A;
+  --foreground: #E5E5E5;
 }
 
 @theme inline {
@@ -13,9 +20,12 @@
   --font-news: var(--font-newsreader-serif);
 }
 
-html.dark {
-  --background: #0A0A0A;
-  --foreground: #E5E5E5;
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --background: #fcfcfc;
+    --foreground: #3a3a3a;
+  }
 }
 
 body {
@@ -32,7 +42,7 @@ html::-webkit-scrollbar {
   display: none; /* Chrome, Safari, Edge */
 }
 
-/* mobile overflow styling */
+/* Keep wide display equations scrollable. */
 .katex-display{
   overflow-x: auto;
   overflow-y: hidden;

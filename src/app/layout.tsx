@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import {Source_Serif_4, JetBrains_Mono, Newsreader} from "next/font/google"
 import "katex/dist/katex.min.css"
 import "highlight.js/styles/github-dark.css"
-import "./globals.css";
+import "./site.css";
 
 const sourceSerif = Source_Serif_4({
   variable: "--font-source-serif",
@@ -32,7 +32,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${sourceSerif.variable} ${jetBrainsMono.variable} ${newsReader.variable} h-full antialiased`}
+      className={`${sourceSerif.variable} ${jetBrainsMono.variable} ${newsReader.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
