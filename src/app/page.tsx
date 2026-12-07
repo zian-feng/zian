@@ -104,7 +104,7 @@ export default function Home() {
           </div>
           
           <div className= "">
-            <center>[ projects ]</center> 
+            <center>[ research ]</center> 
             <center>
               <br/>
               <h1>4c-auto</h1>
@@ -132,6 +132,7 @@ export default function Home() {
         
         </div>
         </div>
+        
 
         <br></br>
 

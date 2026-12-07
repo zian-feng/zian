@@ -36,7 +36,7 @@ export default function WritingPage(){
                     index
                 </Link>
                 <h1 className="font-news text-xl font-normal tracking-tight">
-                    Writing
+                    [ Writing ]
                 </h1>
 
                 <div className="group/toc mt-12">
