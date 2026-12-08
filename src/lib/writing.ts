@@ -35,12 +35,18 @@ export function getAllWritingPosts(): WritingPostPreview[]{
 
             return {
                 slug,
-                title: String(data.title ?? slug),
+                title: String(data.title ?? "").trim() || slug,
                 date: String(data.date ?? ''),
                 tags: Array.isArray(data.tags) ? data.tags: [],
             };
         });
-    return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    return posts.sort((a, b) => {
+        const aTime = new Date(a.date).getTime();
+        const bTime = new Date(b.date).getTime();
+        if (Number.isNaN(aTime)) return Number.isNaN(bTime) ? 0 : 1;
+        if (Number.isNaN(bTime)) return -1;
+        return bTime - aTime;
+    });
 }
 
 export async function getWritingPostsBySlug(
@@ -61,7 +67,7 @@ export async function getWritingPostsBySlug(
 
     return {
         slug,
-        title: String(data.title ?? slug),
+        title: String(data.title ?? "").trim() || slug,
         date:  String(data.date ?? ''),
         tags:  Array.isArray(data.tags) ? data.tags : [],
         contentHtml,
@@ -79,10 +85,11 @@ export function getWritingSlugs() : string[] {
 
 export function formatPostDate(date: string){
     const parsedDate = new Date(date);
+    if (Number.isNaN(parsedDate.getTime())) return "";
 
-    const month = new Intl.DateTimeFormat('en-US', {month:'short'}).format(parsedDate);
-    const day = new Intl.DateTimeFormat('en-US', {day:'2-digit'}).format(parsedDate);
-    const year = new Intl.DateTimeFormat('en-US', {year:'numeric'}).format(parsedDate);
+    const month = new Intl.DateTimeFormat('en-US', {month:'short', timeZone:'UTC'}).format(parsedDate);
+    const day = new Intl.DateTimeFormat('en-US', {day:'2-digit', timeZone:'UTC'}).format(parsedDate);
+    const year = new Intl.DateTimeFormat('en-US', {year:'numeric', timeZone:'UTC'}).format(parsedDate);
 
     return `${month}. ${day}, ${year}`;
 }

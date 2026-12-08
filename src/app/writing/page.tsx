@@ -53,7 +53,7 @@ export default function WritingPage(){
                                         index === 0 ? "border-t-transparent" : "border-zinc-200 dark:border-zinc-800"
                                     }`}
                                 >
-                                    <h2 className="font-serif text-base font-normal">{post.title}</h2>
+                                    <h2 className="font-serif text-base font-normal [overflow-wrap:anywhere]">{post.title}</h2>
                                     <time dateTime={post.date} className="shrink-0 md:mx-2 font-sans text-sm tabular-nums text-zinc-500">
                                         {formatPostMonthDay(post.date)}
                                     </time>

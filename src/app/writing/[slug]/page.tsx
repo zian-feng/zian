@@ -38,6 +38,8 @@ export default async function WritingPostPage({params,}: writingPostPageProps){
         notFound();
     }
 
+    const formattedDate = formatPostDate(post.date);
+
     return(
         <main className="min-h-screen w-full bg-background text-foreground">
             <article className="relative mx-auto w-full max-w-3xl bg-background px-6 pt-16 pb-20 md:px-16">
@@ -48,13 +50,15 @@ export default async function WritingPostPage({params,}: writingPostPageProps){
                     <Image src="/icons/chevron-left.svg" alt="" width={16} height={16} className="dark:invert" />
                     writing
                 </Link>
-                <h1 className="mt-4 font-serif text-xl font-semibold tracking-tight">
+                <h1 className="mt-4 font-serif text-xl font-semibold tracking-tight [overflow-wrap:anywhere]">
                     {post.title}
                 </h1>
                 
-                <time className="font-serif text-sm text-zinc-500">
-                    {formatPostDate(post.date)}
-                </time>
+                {formattedDate && (
+                    <time className="font-serif text-sm text-zinc-500">
+                        {formattedDate}
+                    </time>
+                )}
 
                 {post.tags.length > 0 && (
                     <p>
@@ -66,7 +70,8 @@ export default async function WritingPostPage({params,}: writingPostPageProps){
                     className="mt-10 space-y-6 leading-8 [&_code]:font-mono
                     [&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:bg-zinc-100
                     [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5
-                    [&_:not(pre)>code]:text-[0.9em] dark:[&_:not(pre)>code]:bg-zinc-800
+                    [&_:not(pre)>code]:text-[0.9em] [&_:not(pre)>code]:[overflow-wrap:anywhere]
+                    dark:[&_:not(pre)>code]:bg-zinc-800
                     [&_.katex-display]:my-6 [&_pre]:overflow-x-auto [&_pre]:rounded-md
                     [&_pre]:bg-zinc-100 [&_pre:has(>code.hljs)]:bg-zinc-900 [&_pre]:p-4 [&_pre]:text-sm
                     [&_pre_code.hljs]:!bg-transparent [&_pre_code.hljs]:!p-0 dark:[&_pre]:bg-zinc-900"
