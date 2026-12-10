@@ -23,8 +23,11 @@
 @media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
-    --background: #fcfcfc;
-    --foreground: #3a3a3a;
+    --background: #f7f7f4;
+    --foreground: #302e2b;
+    --color-zinc-100: #eeede8;
+    --color-zinc-200: #dedcd5;
+    --color-zinc-500: #625e57;
   }
 }
 

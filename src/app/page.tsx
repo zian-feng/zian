@@ -2,16 +2,17 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 
 export default function Home() {
-  const horizontalSectionRef = useRef<HTMLDivElement>(null);
+  const horizontalSectionRef = useRef<(HTMLDivElement & { initiallyCentered?: boolean })>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const section = horizontalSectionRef.current;
 
-    if (section) {
+    if (section && !section.initiallyCentered) {
       section.scrollLeft = (section.scrollWidth - section.clientWidth) / 2;
+      section.initiallyCentered = true;
     }
   }, []);
 
@@ -21,20 +22,22 @@ export default function Home() {
 
         {/* // wrap this in a div and then maybe add other sections to the right of it */}
         <Image
-        className="dark:opacity-85 mb-8"
+        className="dark:opacity-85 mb-8 h-auto w-[50px]"
         src = "/icons/FZAL1.png" // consider switching to svg
         alt="headshot"
-        width={50}
-        height={10}
+        width={1220}
+        height={400}
+        sizes="50px"
         priority
         />
         
         <Image 
-        className="dark:opacity-85"
+        className="dark:opacity-85 h-auto w-[102px]"
         src = "/images/Headshot.jpg"
         alt="headshot"
-        width={102}
-        height={22}
+        width={898}
+        height={1323}
+        sizes="102px"
         priority
         />
 
@@ -82,7 +85,7 @@ export default function Home() {
 
         </div>
 
-        <div ref={horizontalSectionRef} className="w-full overflow-x-auto
+        <div id="home-horizontal-strip" ref={horizontalSectionRef} className="w-full overflow-x-auto
         [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
         [-webkit-mask-image:linear-gradient(to_right,transparent,black_2rem,black_calc(100%_-_2rem),transparent)]
         [mask-image:linear-gradient(to_right,transparent,black_2rem,black_calc(100%_-_2rem),transparent)]
