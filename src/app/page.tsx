@@ -4,6 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLayoutEffect, useRef } from "react";
 
+function StripLink({ href, children }: { href: string; children: string }) {
+  return (
+    <Link href={href} target="_blank" rel="noopener noreferrer" className="block transition-colors hover:text-zinc-500">
+      {children}
+      <span aria-hidden="true" className="ml-1 text-xs md:hidden [@media(hover:hover)]:hidden">↗</span>
+    </Link>
+  );
+}
+
 export default function Home() {
   const horizontalSectionRef = useRef<(HTMLDivElement & { initiallyCentered?: boolean })>(null);
 
@@ -91,46 +100,27 @@ export default function Home() {
         [mask-image:linear-gradient(to_right,transparent,black_2rem,black_calc(100%_-_2rem),transparent)]
         ">
         <div className="grid min-w-[576px] grid-cols-3 md:min-w-[720px]">
-          <div className= "">
-            <center>[ building ]</center>
-
-              <center>
-                <br/>
-                <Link href="https://github.com/zian-feng/vv" className="block transition-colors hover:text-zinc-500">
-                  vv
-                </Link>
-                <Link href="https://github.com/zian-feng/ark" className="block transition-colors hover:text-zinc-500">
-                  ark
-                </Link>
-                <h1>mks</h1>
-              </center>
-          </div>
-          
-          <div className= "">
-            <center>[ research ]</center> 
-            <center>
-              <br/>
-              <h1>4c-auto</h1>
-              <h1>visnr</h1>
-              <h1>xra</h1>
-            </center>
+          <div className="text-center">
+            <StripLink href="#">[ building ]</StripLink>
+            <br />
+            <StripLink href="https://github.com/zian-feng/vv">vv</StripLink>
+            <StripLink href="https://github.com/zian-feng/ark">ark</StripLink>
+            <StripLink href="#">mks</StripLink>
           </div>
 
-          <div className= "">
-            <Link href="/writing" className="transition-colors hover:text-zinc-500">
-              <center>[ writing ]</center>
-            </Link>
-            
-            <center>
-              <br/>
-              <h1>
-                <Link href="" className="transition-colors hover:text-zinc-500">
-                  devlog 1
-                </Link>
-              </h1>
-              <h1>why do we use vv</h1>
-            </center>
-          
+          <div className="text-center">
+            <StripLink href="#">[ research ]</StripLink>
+            <br />
+            <StripLink href="#">4c-auto</StripLink>
+            <StripLink href="#">visnr</StripLink>
+            <StripLink href="#">xra</StripLink>
+          </div>
+
+          <div className="text-center">
+            <StripLink href="/writing">[ writing ]</StripLink>
+            <br />
+            <StripLink href="#">devlog 1</StripLink>
+            <StripLink href="#">why do we use vv</StripLink>
           </div>
         
         </div>
