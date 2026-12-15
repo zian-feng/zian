@@ -4,11 +4,35 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLayoutEffect, useRef } from "react";
 
-function StripLink({ href, children }: { href: string; children: string }) {
+function StripLink({ href, children, heading = false }: { href: string; children: string; heading?: boolean }) {
+  const colors = heading ? "text-zinc-500 hover:text-foreground focus-visible:text-foreground" : "hover:text-zinc-500";
+
   return (
-    <Link href={href} target="_blank" rel="noopener noreferrer" className="block transition-colors hover:text-zinc-500">
-      {children}
-      <span aria-hidden="true" className="ml-1 text-xs md:hidden [@media(hover:hover)]:hidden">↗</span>
+    <Link
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`block wrap-anywhere transition-colors pointer-coarse:min-h-8 pointer-coarse:content-center pointer-coarse:touch-manipulation pointer-coarse:active:opacity-70 ${colors}`}
+    >
+      {heading ? (
+        <span className="relative inline-block">
+          {children}
+          <svg
+            aria-hidden="true"
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            className="absolute top-1/2 left-full ml-1 -translate-y-1/2 opacity-70 md:hidden [@media(hover:hover)]:hidden"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.25"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M3 9 9 3M4 3h5v5" />
+          </svg>
+        </span>
+      ) : children}
     </Link>
   );
 }
@@ -18,11 +42,31 @@ export default function Home() {
 
   useLayoutEffect(() => {
     const section = horizontalSectionRef.current;
+    if (!section) return;
 
-    if (section && !section.initiallyCentered) {
+    if (!section.initiallyCentered) {
       section.scrollLeft = (section.scrollWidth - section.clientWidth) / 2;
       section.initiallyCentered = true;
     }
+
+    function updateEdgeFades() {
+      if (!section) return;
+      const { scrollLeft, scrollWidth, clientWidth } = section;
+      // Allow for fractional scroll offsets at the ends of the strip.
+      section.style.setProperty("--strip-left-edge", scrollLeft > 1 ? "transparent" : "black");
+      section.style.setProperty("--strip-right-edge", scrollWidth - clientWidth - scrollLeft > 1 ? "transparent" : "black");
+    }
+
+    updateEdgeFades();
+    section.addEventListener("scroll", updateEdgeFades, { passive: true });
+    const resizeObserver = new ResizeObserver(updateEdgeFades);
+    resizeObserver.observe(section);
+    if (section.firstElementChild) resizeObserver.observe(section.firstElementChild);
+
+    return () => {
+      section.removeEventListener("scroll", updateEdgeFades);
+      resizeObserver.disconnect();
+    };
   }, []);
 
   return (
@@ -96,12 +140,12 @@ export default function Home() {
 
         <div id="home-horizontal-strip" ref={horizontalSectionRef} className="w-full overflow-x-auto
         [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
-        [-webkit-mask-image:linear-gradient(to_right,transparent,black_2rem,black_calc(100%_-_2rem),transparent)]
-        [mask-image:linear-gradient(to_right,transparent,black_2rem,black_calc(100%_-_2rem),transparent)]
+        [-webkit-mask-image:linear-gradient(to_right,var(--strip-left-edge,transparent),black_2rem,black_calc(100%_-_2rem),var(--strip-right-edge,transparent))]
+        [mask-image:linear-gradient(to_right,var(--strip-left-edge,transparent),black_2rem,black_calc(100%_-_2rem),var(--strip-right-edge,transparent))]
         ">
-        <div className="grid min-w-[576px] grid-cols-3 md:min-w-[720px]">
+        <div className="grid min-w-[576px] grid-cols-3 max-md:[&>div]:px-8 md:min-w-[720px]">
           <div className="text-center">
-            <StripLink href="#">[ building ]</StripLink>
+            <StripLink href="#" heading>[ building ]</StripLink>
             <br />
             <StripLink href="https://github.com/zian-feng/vv">vv</StripLink>
             <StripLink href="https://github.com/zian-feng/ark">ark</StripLink>
@@ -109,7 +153,7 @@ export default function Home() {
           </div>
 
           <div className="text-center">
-            <StripLink href="#">[ research ]</StripLink>
+            <StripLink href="#" heading>[ research ]</StripLink>
             <br />
             <StripLink href="#">4c-auto</StripLink>
             <StripLink href="#">visnr</StripLink>
@@ -117,7 +161,7 @@ export default function Home() {
           </div>
 
           <div className="text-center">
-            <StripLink href="/writing">[ writing ]</StripLink>
+            <StripLink href="/writing" heading>[ writing ]</StripLink>
             <br />
             <StripLink href="#">devlog 1</StripLink>
             <StripLink href="#">why do we use vv</StripLink>
