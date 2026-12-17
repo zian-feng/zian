@@ -25,7 +25,7 @@ export default function WritingPage(){
         });
     
     return(
-        <main className="min-h-screen w-full bg-background text-foreground">
+        <main className="flex-1 w-full bg-background text-foreground">
             
             <section className="relative mx-auto w-full max-w-3xl bg-background px-6 py-20 md:px-16">
                 <Link
@@ -36,7 +36,7 @@ export default function WritingPage(){
                     index
                 </Link>
                 <h1 className="font-news text-xl font-normal tracking-tight">
-                    [ Writing ]
+                    [ writing ]
                 </h1>
 
                 <div className="group/toc mt-12">

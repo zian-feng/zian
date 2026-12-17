@@ -1,5 +1,6 @@
 "use client";
 
+import { linkProps } from "@/lib/links";
 import Image from "next/image";
 import Link from "next/link";
 import { useLayoutEffect, useRef } from "react";
@@ -9,9 +10,7 @@ function StripLink({ href, children, heading = false }: { href: string; children
 
   return (
     <Link
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+      {...linkProps(href)}
       className={`block wrap-anywhere transition-colors pointer-coarse:min-h-8 pointer-coarse:content-center pointer-coarse:touch-manipulation pointer-coarse:active:opacity-70 ${colors}`}
     >
       {heading ? (
@@ -102,15 +101,15 @@ export default function Home() {
           <div className="h-4"/>
 
           <p>
-            I'm a London-based Data Scientist @ AITIS and an AI Automations Engineer at 4C Labs.
+            I&apos;m a London-based Data Scientist @ AITIS and an AI Automations Engineer at 4C Labs.
 
             <br />
             <br />
             Previously, 
 
             
-            I have worked on financial data pipelines @ <a href="https://velominati.ai"> Velo</a>.
-            Research Consultant at <a href="https://emeraldhealthclinic.co.uk"> Emerald Health </a>,
+            I have worked on financial data pipelines @ <a {...linkProps("https://velominati.ai")}> Velo</a>.
+            Research Consultant at <a {...linkProps("https://emeraldhealthclinic.co.uk")}> Emerald Health </a>,
             
             and a Frontend Engineer @ Huzzle.
 
@@ -145,7 +144,7 @@ export default function Home() {
         ">
         <div className="grid min-w-[576px] grid-cols-3 max-md:[&>div]:px-8 md:min-w-[720px]">
           <div className="text-center">
-            <StripLink href="#" heading>[ building ]</StripLink>
+            <StripLink href="https://github.com/zian-feng?tab=repositories" heading>[ building ]</StripLink>
             <br />
             <StripLink href="https://github.com/zian-feng/vv">vv</StripLink>
             <StripLink href="https://github.com/zian-feng/ark">ark</StripLink>
@@ -180,61 +179,12 @@ export default function Home() {
 
         <div className="flex flex-col mt-8">
           [ contact ] <br />
-
+          <br />
           hey [ at ] daofeng [dot] ca
 
         </div>
 
       </main>
-
-      <footer className="w-full max-w-3xl px-6 pb-8 md:px-16">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <p className="opacity-50">© 2026 Dao Feng</p>
-
-          <div className="flex items-center gap-4">
-            <a
-              href="https://github.com/zian-feng"
-              target="_blank" //opens in new tab
-              rel="noopener noreferrer"
-              aria-label="github"
-              className="opacity-50 transition-opacity hover:opacity-80"
-            >
-              <img src="/icons/socials-github-dark.svg" className="h-5 w-5 invert dark:invert-0"/>
-            </a>
-
-            <a
-              href=""
-              target="_blank" //opens in new tab
-              rel="noopener noreferrer"
-              aria-label="linkedin"
-              className="opacity-50 transition-opacity hover:opacity-80"
-            >
-              <img src="/icons/socials-linkedin.svg" className="h-5 w-5 invert dark:invert-0"/>
-            </a>
-
-            <a
-              href=""
-              target="_blank" //opens in new tab
-              rel="noopener noreferrer"
-              aria-label="twitter"
-              className="opacity-50 transition-opacity hover:opacity-80"
-            >
-              <img src="/icons/socials-x-dark.svg" className="h-5 w-5 invert dark:invert-0"/>
-            </a>
-
-            <a
-              href="https://bsky.app/profile/zianfeng.bsky.social"
-              target="_blank" //opens in new tab
-              rel="noopener noreferrer"
-              aria-label="bsky"
-              className="opacity-50 transition-opacity hover:opacity-80"
-            >
-              <img src="/icons/socials-bsky.svg" className="h-5 w-5 invert dark:invert-0"/>
-            </a>
-          </div>
-        </div>
-      </footer>
-
     </div>
   );
 }

@@ -41,8 +41,8 @@ export default async function WritingPostPage({params,}: writingPostPageProps){
     const formattedDate = formatPostDate(post.date);
 
     return(
-        <main className="min-h-screen w-full bg-background text-foreground">
-            <article className="relative mx-auto w-full max-w-3xl bg-background px-6 pt-16 pb-20 md:px-16">
+        <main className="flex-1 w-full bg-background text-foreground">
+            <article className="relative mx-auto w-full max-w-3xl bg-background px-6 pt-16 pb-[20svh] md:px-16 md:pb-[25svh]">
                 <Link
                     href="/writing"
                     className="mb-4 inline-flex items-center gap-1 text-sm italic text-zinc-500 transition-colors hover:text-foreground lg:absolute lg:right-[calc(100%+3rem)] lg:top-20 lg:mb-0"

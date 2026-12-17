@@ -2,9 +2,9 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import {remark} from 'remark'
-// import html from 'remark-html';
+import { linkProps } from "./links";
 import remarkMath from "remark-math";
-import remarkRehype from "remark-rehype";
+import remarkRehype, { defaultHandlers } from "remark-rehype";
 import rehypeKatex from "rehype-katex";
 import rehypeHighlight from "rehype-highlight";
 import rehypeStringify from "rehype-stringify";
@@ -58,7 +58,22 @@ export async function getWritingPostsBySlug(
 
     const processedContent = await remark()
         .use(remarkMath)
-        .use(remarkRehype)
+        .use(remarkRehype, {
+            handlers: {
+                link(state, node) {
+                    const anchor = defaultHandlers.link(state, node);
+                    Object.assign(anchor.properties, linkProps(String(anchor.properties.href)));
+                    return anchor;
+                },
+                linkReference(state, node) {
+                    const anchor = defaultHandlers.linkReference(state, node);
+                    if (!Array.isArray(anchor) && anchor.type === "element") {
+                        Object.assign(anchor.properties, linkProps(String(anchor.properties.href)));
+                    }
+                    return anchor;
+                },
+            },
+        })
         .use(rehypeKatex)
         .use(rehypeHighlight)
         .use(rehypeStringify)
