@@ -108,8 +108,8 @@ export default function Home() {
             Previously, 
 
             
-            I have worked on financial data pipelines @ <a {...linkProps("https://velominati.ai")}> Velo</a>.
-            Research Consultant at <a {...linkProps("https://emeraldhealthclinic.co.uk")}> Emerald Health </a>,
+            I have worked on financial data pipelines @ <a {...linkProps("https://velominati.ai")} className="transition-colors hover:text-zinc-500 focus-visible:text-zinc-500">Velo</a>.
+            Research Consultant at <a {...linkProps("https://emeraldhealthclinic.co.uk")} className="transition-colors hover:text-zinc-500 focus-visible:text-zinc-500">Emerald Health</a>,
             
             and a Frontend Engineer @ Huzzle.
 
@@ -152,11 +152,11 @@ export default function Home() {
           </div>
 
           <div className="text-center">
-            <StripLink href="#" heading>[ research ]</StripLink>
+            <StripLink href="/research" heading>[ research ]</StripLink>
             <br />
-            <StripLink href="#">4c-auto</StripLink>
-            <StripLink href="#">visnr</StripLink>
-            <StripLink href="#">xra</StripLink>
+            <StripLink href="/research">4c-auto</StripLink>
+            <StripLink href="/research">visnr</StripLink>
+            <StripLink href="/research">xra</StripLink>
           </div>
 
           <div className="text-center">

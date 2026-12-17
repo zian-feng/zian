@@ -1,0 +1,5 @@
+@media (hover: hover) and (pointer: fine) {
+  .entries:has(a:hover) li:not(:hover, :focus-within) {
+    opacity: .65;
+  }
+}
