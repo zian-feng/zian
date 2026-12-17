@@ -41,6 +41,7 @@ export default function ResearchPage() {
                         {href ? (
                           <Link
                             {...linkProps(href)}
+                            prefetch={false}
                             className="after:absolute after:inset-0 focus-visible:after:outline-2"
                           >
                             {title}
