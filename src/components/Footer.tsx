@@ -1,13 +1,16 @@
+import FooterEyes from "./FooterEyes";
 import { linkProps } from "@/lib/links";
 import Image from "next/image";
 
 export default function Footer() {
   return (
     <footer className="mx-auto w-full max-w-3xl font-sans px-6 pb-8 md:px-16">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 max-[20rem]:grid-cols-1 max-[20rem]:justify-items-center">
         <p className="text-sm opacity-50">© {new Date().getFullYear()} Dao Feng</p>
 
-        <div className="flex items-center gap-4 [&>a]:-m-2 [&>a]:p-2">
+        <FooterEyes />
+
+        <div className="flex justify-self-end max-[20rem]:justify-self-center items-center gap-4 [&>a]:-m-2 [&>a]:p-2">
           <a
             {...linkProps("https://github.com/zian-feng")}
             aria-label="github"

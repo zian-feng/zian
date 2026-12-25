@@ -80,7 +80,7 @@ export default function Home() {
         width={1220}
         height={400}
         sizes="50px"
-        priority
+        preload
         />
         
         <Image 
@@ -90,7 +90,7 @@ export default function Home() {
         width={898}
         height={1323}
         sizes="102px"
-        priority
+        preload
         />
 
         <div className="flex flex-col items-start gap-6 text-left">
@@ -101,6 +101,12 @@ export default function Home() {
           <div className="h-4"/>
 
           <p>
+            <em>Writing code, usually for good reason. </em>
+            Building things for the terminal and iOS, tinkering with my development environment, 
+            and falling down the occasional research rabbit hole.
+            <br />
+            <br />
+
             I&apos;m a London-based Data Scientist @ AITIS and an AI Automations Engineer at 4C Labs.
 
             <br />
@@ -178,11 +184,9 @@ export default function Home() {
           </p>
 
 
-        <div className="flex flex-col mt-8">
-          [ contact ] <br />
-          <br />
-          hey [ at ] daofeng [dot] ca
-
+        <div className="mt-8 flex flex-col gap-4">
+          <span>[ contact ]</span>
+          <span>hey [ at ] daofeng [dot] ca</span>
         </div>
 
       </main>
