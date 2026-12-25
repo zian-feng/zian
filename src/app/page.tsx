@@ -100,41 +100,37 @@ export default function Home() {
 
           <div className="h-4"/>
 
-          <p>
-            <em>Writing code, usually for good reason. </em>
-            Building things for the terminal and iOS, tinkering with my development environment, 
+          {/* <p>
+            <em>Writing code, usually for good reason.</em>
+            <br />
+            Building things for the terminal and iOS, tinkering with my development environment,
             and falling down the occasional research rabbit hole.
-            <br />
-            <br />
+          </p> */}
 
-            I&apos;m a London-based Data Scientist @ AITIS and an AI Automations Engineer at 4C Labs.
+          <p>
+            I&apos;m a London-based Data Scientist at <a {...linkProps("https://www.aitis.co/")} className="transition-colors hover:text-zinc-500 focus-visible:text-zinc-500">Aitis</a>{" "}
+            and an AI/ML Engineer at <a {...linkProps("https://4clabs.co/")} className="transition-colors hover:text-zinc-500 focus-visible:text-zinc-500">4C Labs</a>.
+          </p>
 
-            <br />
-            <br />
-            Previously, 
-
-            
-            I have worked on financial data pipelines @ <a {...linkProps("https://velominati.ai")} className="transition-colors hover:text-zinc-500 focus-visible:text-zinc-500">Velo</a>.
-            Research Consultant at <a {...linkProps("https://emeraldhealthclinic.co.uk")} className="transition-colors hover:text-zinc-500 focus-visible:text-zinc-500">Emerald Health</a>,
-            
-            and a Frontend Engineer @ Huzzle.
-
-            I was an applied statistician and specialized in medical statistics with experimental design for clinical trials. 
-            I hold a BSc. in Applied Statistics and a MSc. in Data Science.
+          <p>
+            Previously, I developed financial data pipelines at <a {...linkProps("https://velominati.ai")} className="transition-colors hover:text-zinc-500 focus-visible:text-zinc-500">Velo</a>,
+            worked as a Research Consultant at <a {...linkProps("https://emeraldhealthclinic.co.uk")} className="transition-colors hover:text-zinc-500 focus-visible:text-zinc-500">Emerald Health</a>,
+            and built frontend experiences at <a {...linkProps("https://www.huzzle.com/")} className="transition-colors hover:text-zinc-500 focus-visible:text-zinc-500">Huzzle</a>. My academic background is in statistics
+            with specializations in medical statistics with experimental design for clinical trials.
+            I hold a BSc in Applied Statistics and an MSc in Data Science.
             {/* I am an associate statistician chartered by the RSS */}
-            <br />
           </p>
 
           <p>
-            Currently I am researching computer vision algorithms and novel attention mechanisms
-            in application to diagnostics of coronary artery disease.
+            My current research explores computer vision, novel attention mechanisms, and explainable AI,
+            with applications in coronary artery disease diagnosis and the wider medical domain.
           </p>
 
           <p>
-            When I am not working or writing code, I enjoy city walks around London with my Fujifilm X100F.
-            I also like to visit jazz bars.
+            Away from the keyboard, I enjoy city walks around London with my Fujifilm X100F
+            and spending evenings in jazz bars.
           </p>
-      
+
           <p className="mx-auto mt-4 text-center">
             * * *
           </p>
@@ -179,7 +175,7 @@ export default function Home() {
 
         <br></br>
 
-        <p className="mx-auto mt-4 text-center">
+        <p className="mx-auto mt-10 text-center">
             * * *
           </p>
 

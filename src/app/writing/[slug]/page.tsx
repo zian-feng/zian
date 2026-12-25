@@ -60,12 +60,6 @@ export default async function WritingPostPage({params,}: writingPostPageProps){
                     </time>
                 )}
 
-                {post.tags.length > 0 && (
-                    <p>
-                        {post.tags.join(' / ')}
-                    </p>
-                )}
-
                 <div 
                     className="mt-10 space-y-6 leading-8 [&_code]:font-mono
                     [&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:bg-zinc-100
