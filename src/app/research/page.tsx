@@ -4,7 +4,7 @@ import { research } from "@/content/research";
 import { linkProps } from "@/lib/links";
 import styles from "./research.module.css";
 
-export const metadata = { title: "Research | Dao Feng" };
+export const metadata = { title: "[research] | Dao Feng", description: "selected research" };
 
 export default function ResearchPage() {
   return (

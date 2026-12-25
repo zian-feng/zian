@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="mx-auto w-full max-w-3xl font-sans px-6 pb-8 md:px-16">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="text-sm opacity-50">© 2026 Dao Feng</p>
+        <p className="text-sm opacity-50">© {new Date().getFullYear()} Dao Feng</p>
 
         <div className="flex items-center gap-4 [&>a]:-m-2 [&>a]:p-2">
           <a

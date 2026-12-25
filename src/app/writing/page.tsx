@@ -2,6 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatPostMonthDay, getAllWritingPosts } from "@/lib/writing";
 
+
+export const metadata = {title: "[writing] | Dao Feng", description: "selected writing"};
+
 export default function WritingPage(){
 
     const posts = getAllWritingPosts();

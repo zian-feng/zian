@@ -53,9 +53,21 @@ export const mcm2021 = {
   },
 };
 
+export const ctg = {
+  id: "ctg",
+  submittedOn: "2025-04-25",
+  title: "Fetal Health Classification with Artificial Neural Networks and Support Vector Machines",
+  institution: "City, University of London",
+  links: {
+    html: "/research/ctg",
+    pdf: "https://github.com/zian-feng/ctg/blob/main/paper.pdf",
+    code: "https://github.com/zian-feng/ctg",
+  },
+};
+
 // Keep groups newest first. Only include details cleared for publication.
 export const research: { year: number | null; entries: ResearchEntry[] }[] = [
-  { year: 2025, entries: [mnli] },
+  { year: 2025, entries: [mnli, ctg] },
   { year: 2023, entries: [ibd, heartFailure] },
   { year: 2021, entries: [mcm2021] },
 ];

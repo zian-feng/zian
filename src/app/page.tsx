@@ -156,7 +156,7 @@ export default function Home() {
             <br />
             <StripLink href="/research">4c-auto</StripLink>
             <StripLink href="/research">visnr</StripLink>
-            <StripLink href="/research">xra</StripLink>
+            <StripLink href="/research/mnli">mnli</StripLink>
           </div>
 
           <div className="text-center">
@@ -164,6 +164,7 @@ export default function Home() {
             <br />
             <StripLink href="#">devlog 1</StripLink>
             <StripLink href="#">why do we use vv</StripLink>
+            <StripLink href="#">designing ark</StripLink>
           </div>
         
         </div>
