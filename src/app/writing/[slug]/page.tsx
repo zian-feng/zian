@@ -67,8 +67,7 @@ export default async function WritingPostPage({params,}: writingPostPageProps){
                     [&_:not(pre)>code]:text-[0.9em] [&_:not(pre)>code]:[overflow-wrap:anywhere]
                     dark:[&_:not(pre)>code]:bg-zinc-800
                     [&_.katex-display]:my-6 [&_pre]:overflow-x-auto [&_pre]:rounded-md
-                    [&_pre]:bg-zinc-100 [&_pre:has(>code.hljs)]:bg-zinc-900 [&_pre]:p-4 [&_pre]:text-sm
-                    [&_pre_code.hljs]:!bg-transparent [&_pre_code.hljs]:!p-0 dark:[&_pre]:bg-zinc-900"
+                    [&_pre]:bg-zinc-100 dark:[&_pre]:bg-[#18181b] [&_pre]:p-4 [&_pre]:text-sm"
                     dangerouslySetInnerHTML={{ __html: post.contentHtml }}
                 />
             </article>
