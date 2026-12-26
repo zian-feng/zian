@@ -2,6 +2,7 @@
 
 import { type ComponentPropsWithoutRef, useEffect, useRef, useState } from "react";
 import { enableTouchPreview } from "./enableTouchPreview";
+import { enableTouchScrub } from "./enableTouchScrub";
 import styles from "./minimap.module.css";
 
 type Props = { sections: readonly (readonly [string, string])[] };
@@ -42,7 +43,6 @@ export default function Minimap({ sections }: Props) {
     let nearEdge = false;
 
     function reveal() {
-      if (!desktop.matches) return;
       rail?.toggleAttribute("data-visible", true);
       window.clearTimeout(timeout);
       timeout = window.setTimeout(() => rail?.removeAttribute("data-visible"), 2000);
@@ -65,26 +65,35 @@ export default function Minimap({ sections }: Props) {
       reveal();
     }
 
+    let disableTouch: (() => void) | undefined;
+    function syncInput() {
+      disableTouch?.();
+      if (!rail) return;
+      if (!desktop.matches) {
+        disableTouch = enableTouchScrub(rail, reveal);
+        return;
+      }
+      disableTouch = enableTouchPreview(rail, hash => {
+        const heading = document.getElementById(hash.slice(1));
+        if (heading) jumpTo(heading);
+      });
+    }
+
+    syncInput();
+    desktop.addEventListener("change", syncInput);
     window.addEventListener("scroll", reveal, { passive: true });
     window.addEventListener("pointermove", trackEdge);
     document.addEventListener("pointerleave", leaveEdge);
     window.addEventListener("blur", leaveEdge);
     return () => {
+      desktop.removeEventListener("change", syncInput);
+      disableTouch?.();
       window.clearTimeout(timeout);
       window.removeEventListener("scroll", reveal);
       window.removeEventListener("pointermove", trackEdge);
       document.removeEventListener("pointerleave", leaveEdge);
       window.removeEventListener("blur", leaveEdge);
     };
-  }, []);
-
-  useEffect(() => {
-    const rail = nav.current;
-    if (!rail) return;
-    return enableTouchPreview(rail, hash => {
-      const heading = document.getElementById(hash.slice(1));
-      if (heading) jumpTo(heading);
-    });
   }, []);
 
   useEffect(() => {
@@ -123,6 +132,7 @@ export default function Minimap({ sections }: Props) {
       aria-label="Paper sections"
       className={styles.minimap}
       onPointerEnter={event => {
+        if (event.currentTarget.hasAttribute("data-scrub")) return;
         // Touch can emulate hover even when a trackpad is attached.
         event.currentTarget.toggleAttribute("data-touch", event.pointerType === "touch");
       }}

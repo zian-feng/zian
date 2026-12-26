@@ -32,7 +32,6 @@ export function enableTouchPreview(rail: HTMLElement, navigate: (hash: string) =
       selected?.removeAttribute("data-preview");
       selected = next;
       selected.setAttribute("data-preview", "");
-      navigator.vibrate?.(8);
     }
 
     function dismiss() {

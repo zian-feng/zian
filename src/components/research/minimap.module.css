@@ -140,6 +140,52 @@
   40% { transform: scaleX(1.65) scaleY(2); }
 }
 
+/* Touch-only readers use the same section marks as a hold-to-scrub rail. */
+.minimap[data-scrub] {
+  display: grid;
+  --rail-width: 3.5rem;
+  --inset: .5rem;
+  --dash: .625rem;
+  right: 0;
+  touch-action: auto;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.minimap[data-scrub]:not([data-visible], [data-holding], :focus-within) { opacity: 0; }
+
+.minimap[data-scrub]:is([data-visible], [data-holding]) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.minimap[data-scrub] a {
+  pointer-events: none;
+  touch-action: auto;
+}
+
+.minimap[data-scrub] span { opacity: 0; }
+.minimap[data-scrub] a[aria-current]::before { animation: none; }
+
+.minimap[data-scrubbing] {
+  transform: translateY(-50%) scaleX(1.15);
+  transform-origin: right;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .minimap[data-scrub] {
+    transform-origin: right;
+    transition: opacity 300ms ease-out, transform 220ms cubic-bezier(.2, .85, .3, 1.25);
+  }
+  .minimap[data-scrub][data-visible] {
+    transition-duration: 150ms, 220ms;
+  }
+  .minimap[data-scrub][data-scrubbing] {
+    transition-duration: 150ms, 160ms;
+  }
+}
+
 @media print {
-  .minimap { display: none; }
+  .minimap, .minimap[data-scrub] { display: none; }
 }
