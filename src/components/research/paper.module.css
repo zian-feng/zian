@@ -35,7 +35,11 @@
 
 .paper a:hover { text-decoration-color: currentColor; }
 .paper ul { list-style: disc; padding-left: 1.3rem; }
-.paper blockquote { padding-inline: 1rem; font-style: italic; }
+.paper blockquote {
+  padding-inline: 1rem;
+  font-family: var(--font-italic);
+  font-style: italic;
+}
 
 .scroll, .paper figure { margin: 2rem 0; }
 .scroll { overflow-x: auto; }

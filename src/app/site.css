@@ -8,6 +8,7 @@
 
 :root {
   color-scheme: dark;
+  --font-italic: Georgia, var(--font-source-serif), serif;
   --background: #0A0A0A;
   --foreground: #E5E5E5;
 }
@@ -35,6 +36,10 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-source-serif), Georgia, serif;
+}
+
+em, i, .italic {
+  font-family: var(--font-italic);
 }
 
 html {
