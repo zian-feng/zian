@@ -2,7 +2,7 @@
 
 import { type ComponentPropsWithoutRef, useEffect, useRef, useState } from "react";
 import { enableTouchPreview } from "./enableTouchPreview";
-import styles from "./paper.module.css";
+import styles from "./minimap.module.css";
 
 type Props = { sections: readonly (readonly [string, string])[] };
 
