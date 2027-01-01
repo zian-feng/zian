@@ -66,6 +66,10 @@ export default async function WritingPostPage({params,}: writingPostPageProps){
                     [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5
                     [&_:not(pre)>code]:text-[0.9em] [&_:not(pre)>code]:[overflow-wrap:anywhere]
                     dark:[&_:not(pre)>code]:bg-zinc-800
+                    [&_.footnotes]:pt-4 [&_.footnotes]:text-sm [&_.footnotes]:leading-6 [&_.footnotes]:text-foreground/70
+                    [&_.footnotes_ol]:list-decimal [&_.footnotes_ol]:pl-5 [&_.footnotes_li]:scroll-mt-12
+                    [&_[data-footnote-ref]]:scroll-mt-12 [&_[data-footnote-ref]]:px-0.5
+                    [&_[data-footnote-ref]]:hover:underline [&_.data-footnote-backref]:hover:text-foreground
                     [&_pre]:overflow-x-auto [&_pre]:rounded-md
                     [&_pre]:bg-zinc-100 dark:[&_pre]:bg-[#18181b] [&_pre]:p-4 [&_pre]:text-sm"
                     dangerouslySetInnerHTML={{ __html: post.contentHtml }}

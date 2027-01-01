@@ -3,6 +3,7 @@ import path from 'path';
 import matter from 'gray-matter';
 import {remark} from 'remark'
 import { linkProps } from "./links";
+import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import remarkRehype, { defaultHandlers } from "remark-rehype";
 import rehypeKatex from "rehype-katex";
@@ -57,8 +58,10 @@ export async function getWritingPostsBySlug(
     const {data, content} = matter(fileContents);
 
     const processedContent = await remark()
+        .use(remarkGfm)
         .use(remarkMath)
         .use(remarkRehype, {
+            footnoteLabelProperties: { className: ["mb-2", "text-base", "text-foreground"] },
             handlers: {
                 link(state, node) {
                     const anchor = defaultHandlers.link(state, node);

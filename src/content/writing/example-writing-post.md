@@ -20,3 +20,9 @@ inline code as `python` and inline latex like $f(x) = x^2 + e^{-1}$
 *italics* and **bold**
 
 #### Small Caps?
+
+The original scan covered 16 cm². We doubled the length of each side, which increased the area to 64 cm².[^1]
+
+In mathematical notation, the area scales with $s^2$.
+
+[^1]: Doubling both dimensions multiplies the area by four.

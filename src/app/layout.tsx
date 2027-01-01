@@ -1,27 +1,35 @@
 import Footer from "@/components/Footer";
 import type { Metadata } from "next";
-import {Source_Serif_4, JetBrains_Mono, Newsreader} from "next/font/google"
+import localFont from "next/font/local";
 import "katex/dist/katex.min.css"
 import "./syntax.css"
 import "./site.css";
 
-const sourceSerif = Source_Serif_4({
-  display: "optional",
+const sourceSerif = localFont({
+  src: "./fonts/source-serif-4-latin.woff2",
+  weight: "200 900",
+  display: "swap",
   variable: "--font-source-serif",
-  subsets: ["latin"]
+  adjustFontFallback: "Times New Roman",
 });
 
-const jetBrainsMono = JetBrains_Mono({
-  display: "optional",
+const jetBrainsMono = localFont({
+  src: "./fonts/jetbrains-mono-latin.woff2",
+  preload: false,
+  weight: "100 800",
+  display: "swap",
   variable: "--font-jetbrains-mono",
-  subsets: ["latin"]
+  adjustFontFallback: false,
+  fallback: ["ui-monospace", "monospace"],
 });
 
-const newsReader = Newsreader({
-  display: "optional",
+const newsReader = localFont({
+  src: "./fonts/newsreader-latin.woff2",
+  weight: "200 800",
+  display: "swap",
   variable: "--font-newsreader-serif",
-  subsets: ["latin"]
-})
+  adjustFontFallback: "Times New Roman",
+});
 
 export const metadata: Metadata = {
   title: "Dao Feng",
