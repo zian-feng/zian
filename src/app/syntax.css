@@ -1,6 +1,9 @@
 pre > code.hljs {
   display: block;
   color: #dedbd4;
+}
+
+code.hljs {
   --comment: #969590;
   --keyword: #dba6ac;
   --function: #bdb4df;
@@ -10,8 +13,9 @@ pre > code.hljs {
 }
 
 @media (prefers-color-scheme: light) {
-  pre > code.hljs {
-    color: var(--foreground);
+  pre > code.hljs { color: var(--foreground); }
+
+  code.hljs {
     --comment: #6b6963;
     --keyword: #913f50;
     --function: #604d85;
@@ -21,11 +25,16 @@ pre > code.hljs {
   }
 }
 
-.hljs :is(.hljs-comment, .hljs-quote) { color: var(--comment); }
-.hljs :is(.hljs-keyword, .hljs-selector-tag, .hljs-name, .hljs-deletion) { color: var(--keyword); }
-.hljs :is(.hljs-title, .hljs-built_in, .hljs-section) { color: var(--function); }
-.hljs :is(.hljs-string, .hljs-regexp, .hljs-link, .hljs-addition) { color: var(--string); }
-.hljs :is(.hljs-number, .hljs-literal, .hljs-symbol, .hljs-variable.constant_) { color: var(--number); }
-.hljs :is(.hljs-type, .hljs-title.class_, .hljs-attr, .hljs-attribute, .hljs-meta) { color: var(--type); }
+/* Soften the block palette against the surrounding prose. */
+:not(pre) > code.hljs {
+  --token-strength: 55%;
+}
+
+.hljs :is(.hljs-comment, .hljs-quote) { color: color-mix(in srgb, var(--comment) var(--token-strength, 100%), var(--foreground)); }
+.hljs :is(.hljs-keyword, .hljs-selector-tag, .hljs-name, .hljs-deletion) { color: color-mix(in srgb, var(--keyword) var(--token-strength, 100%), var(--foreground)); }
+.hljs :is(.hljs-title, .hljs-built_in, .hljs-section) { color: color-mix(in srgb, var(--function) var(--token-strength, 100%), var(--foreground)); }
+.hljs :is(.hljs-string, .hljs-regexp, .hljs-link, .hljs-addition) { color: color-mix(in srgb, var(--string) var(--token-strength, 100%), var(--foreground)); }
+.hljs :is(.hljs-number, .hljs-literal, .hljs-symbol, .hljs-variable.constant_) { color: color-mix(in srgb, var(--number) var(--token-strength, 100%), var(--foreground)); }
+.hljs :is(.hljs-type, .hljs-title.class_, .hljs-attr, .hljs-attribute, .hljs-meta) { color: color-mix(in srgb, var(--type) var(--token-strength, 100%), var(--foreground)); }
 .hljs .hljs-emphasis { font-style: italic; }
 .hljs .hljs-strong { font-weight: bold; }

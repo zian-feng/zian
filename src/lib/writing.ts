@@ -7,10 +7,14 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import remarkRehype, { defaultHandlers } from "remark-rehype";
 import rehypeKatex from "rehype-katex";
+import { createLowlight } from "lowlight";
+import javascript from "highlight.js/lib/languages/javascript";
+import python from "highlight.js/lib/languages/python";
 import rehypeHighlight from "rehype-highlight";
 import rehypeStringify from "rehype-stringify";
 
 
+const inlineHighlighter = createLowlight({ javascript, python });
 const writingDirectory = path.join(process.cwd(), "src/content/writing");
 
 export type WritingPost = {
@@ -63,6 +67,20 @@ export async function getWritingPostsBySlug(
         .use(remarkRehype, {
             footnoteLabelProperties: { className: ["mb-2", "text-base", "text-foreground"] },
             handlers: {
+                inlineCode(state, node) {
+                    const code = defaultHandlers.inlineCode(state, node);
+                    const text = code.children[0];
+                    if (text?.type !== "text") return code;
+
+                    const detected = inlineHighlighter.highlightAuto(text.value);
+                    // Short expressions like x=2 often score zero in both languages.
+                    const result = detected.data?.language
+                        ? detected
+                        : inlineHighlighter.highlight("javascript", text.value);
+                    code.properties.className = ["hljs"];
+                    code.children = result.children.filter(child => child.type !== "doctype");
+                    return code;
+                },
                 link(state, node) {
                     const anchor = defaultHandlers.link(state, node);
                     Object.assign(anchor.properties, linkProps(String(anchor.properties.href)));

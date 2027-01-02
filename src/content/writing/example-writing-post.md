@@ -15,7 +15,7 @@ $$
 F'(x) = \frac{x}{x+1}
 $$
 
-inline code as `python` and inline latex like $f(x) = x^2 + e^{-1}$
+inline code as `print("hello", 42)` and inline latex like $f(x) = x^2 + e^{-1}$
 
 *italics* and **bold**
 
